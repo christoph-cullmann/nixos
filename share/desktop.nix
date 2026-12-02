@@ -139,7 +139,6 @@ in
     kdePackages.partitionmanager
     keychain
     kid3
-    lazygit
     libjxl
     libreoffice-qt
     libva-utils
@@ -167,16 +166,12 @@ in
     rsgain
     scc
     signify
-    sniffnet
     ssh-audit
     sysstat
     tageditor
     tauon
-    tcl
     texliveSmall
     tigervnc
-    tk
-    tldr
     unrar
     unzip
     valgrind
