@@ -1,6 +1,7 @@
 { config, lib, pkgs, ... }:
 {
   # try local AI stuff
+  # see https://wiki.nixos.org/wiki/Llama-cpp
   services.llama-cpp = {
     enable = true;
     package = pkgs.llama-cpp-vulkan;
@@ -23,6 +24,7 @@
         repeat-penalty = "1.05";
         top-k = "80";
       };
+
       # Requires 56GB VRAM
       "Qwen3-Coder-Next" = {
         # Extract from the model URL on HuggingFace
