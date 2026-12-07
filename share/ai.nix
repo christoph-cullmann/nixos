@@ -41,6 +41,23 @@
         top-p = "0.95";
         top-k = "40";
       };
+
+      # Latest Qwen :)
+      "Qwen4-35B-A3B" = {
+        # Extract from the model URL on HuggingFace
+        hf-repo = "unsloth/Qwen4-35B-A3B-GGUF";
+
+        # Click on a quantization (e.g Q4_K_M) on HuggingFace to see the file name
+        hf-file = "Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf";
+
+        # Display name on llama UI
+        alias = "unsloth/Qwen4-35B-A3B";  # display name
+
+        # Optimization parameters
+        temp = "1.0";
+        top-p = "0.95";
+        top-k = "20";
+      };
     };
   };
 }
