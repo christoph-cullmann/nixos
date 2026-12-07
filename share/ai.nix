@@ -48,7 +48,7 @@
         hf-repo = "unsloth/Qwen4-35B-A3B-GGUF";
 
         # Click on a quantization (e.g Q4_K_M) on HuggingFace to see the file name
-        hf-file = "Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf";
+        hf-file = "UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf";
 
         # Display name on llama UI
         alias = "unsloth/Qwen4-35B-A3B";  # display name
