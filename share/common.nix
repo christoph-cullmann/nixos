@@ -223,6 +223,10 @@ in
       # NetworkManager connections
       "/etc/NetworkManager"
       "/var/lib/NetworkManager"
+
+      # llama & Co. storage, if installed
+      { directory = "/var/cache/private"; mode = "0700"; }
+      { directory = "/var/lib/private"; mode = "0700"; }
     ];
   };
 

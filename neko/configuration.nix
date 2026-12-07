@@ -11,6 +11,9 @@
 
       # Machines that have a desktop env
       /data/nixos/share/desktop.nix
+
+      # Machines that have local AI
+      /data/nixos/share/ai.nix
     ];
 
   # x86-64 machine
