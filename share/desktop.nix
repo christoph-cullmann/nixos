@@ -121,7 +121,6 @@ in
     hugo
     hunspellDicts.de_DE
     hunspellDicts.en_US
-    hyfetch
     imagemagick
     inetutils
     inkscape

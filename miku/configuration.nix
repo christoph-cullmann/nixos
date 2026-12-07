@@ -26,24 +26,44 @@
   services.xserver.xkb.layout = "eu";
 
   # try local AI stuff
-  # we optimized for the 16 GB Radeon GPU
-  services.ollama = {
-    # turn ollama on
+  services.llama-cpp = {
     enable = true;
+    package = pkgs.llama-cpp-vulkan;
 
-    # try to use the Radeon
-    package = pkgs.ollama-vulkan;
+    # Takes care of downloading if model not present
+    settings.models-preset = (pkgs.formats.ini { }).generate "models-preset.ini" {
+      # Requires 8GB VRAM
+      "LFM2.5-8B-A1B" = {
+        # Extract from the model URL on HuggingFace
+        hf-repo = "unsloth/LFM2.5-8B-A1B-GGUF";
 
-    # preload models, see https://ollama.com/library
-    loadModels = [ "gemma4:latest" "qwen4:latest" ];
+        # Click on a quantization (e.g Q4_K_M) on HuggingFace to see the file name
+        hf-file = "LFM2.5-8B-A1B-UD-Q4_K_XL.gguf";
 
-    # only keep modules listed in loadModels
-    syncModels = true;
+        # Display name on llama UI
+        alias = "unsloth/LFM2.5-8B-A1B-GGUF";
 
-    # larger context & no cloud stuff
-    environmentVariables = {
-      OLLAMA_CONTEXT_LENGTH = "262144";
-      OLLAMA_NO_CLOUD = "1";
+        # Optimization parameters
+        temp = "0.2";
+        repeat-penalty = "1.05";
+        top-k = "80";
+      };
+      # Requires 56GB VRAM
+      "Qwen3-Coder-Next" = {
+        # Extract from the model URL on HuggingFace
+        hf-repo = "unsloth/Qwen3-Coder-Next-GGUF";
+
+        # Click on a quantization (e.g Q4_K_M) on HuggingFace to see the file name
+        hf-file = "Qwen3-Coder-Next-UD-Q4_K_XL.gguf";
+
+        # Display name on llama UI
+        alias = "unsloth/Qwen3-Coder-Next";  # display name
+
+        # Optimization parameters
+        temp = "1.0";
+        top-p = "0.95";
+        top-k = "40";
+      };
     };
   };
 
@@ -53,7 +73,8 @@
   # keep some stuff persistent for the services
   environment.persistence."/nix/persistent" = {
     directories = [
-      # ollama & Co. storage
+      # llama & Co. storage
+      { directory = "/var/cache/private"; mode = "0700"; }
       { directory = "/var/lib/private"; mode = "0700"; }
 
       # local Vaultwarden instance
