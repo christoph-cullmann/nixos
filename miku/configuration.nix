@@ -32,11 +32,10 @@
     enable = true;
 
     # try to use the Radeon
-    package = pkgs.ollama-rocm;
+    package = pkgs.ollama-vulkan;
 
     # preload models, see https://ollama.com/library
-    # try stuff that fits the 16 GB GPU
-    loadModels = [ "gemma4:12b" "qwen3.5:4b" ];
+    loadModels = [ "gemma4:latest" "qwen4:latest" ];
 
     # only keep modules listed in loadModels
     syncModels = true;
