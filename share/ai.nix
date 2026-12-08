@@ -19,6 +19,9 @@
         # Display name on llama UI
         alias = "unsloth/LFM2.5-8B-A1B-GGUF";
 
+        # larger context
+        ctx-size = "131072";
+
         # Optimization parameters
         temp = "0.2";
         repeat-penalty = "1.05";
@@ -36,6 +39,9 @@
         # Display name on llama UI
         alias = "unsloth/Qwen3-Coder-Next";  # display name
 
+        # larger context
+        ctx-size = "262144";
+
         # Optimization parameters
         temp = "1.0";
         top-p = "0.95";
@@ -52,6 +58,9 @@
 
         # Display name on llama UI
         alias = "unsloth/Qwen4-35B-A3B";  # display name
+
+        # larger context
+        ctx-size = "1048576";
 
         # Optimization parameters
         temp = "1.0";
