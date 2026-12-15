@@ -243,9 +243,6 @@ in
   services.printing.enable = true;
   services.printing.drivers = [ pkgs.hplip ];
 
-  # dconf is needed for gtk, see https://nixos.wiki/wiki/KDE
-  programs.dconf.enable = true;
-
   # define the users we have on our systems
   users = {
     #
