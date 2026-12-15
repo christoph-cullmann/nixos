@@ -195,9 +195,6 @@ in
       # emoji in Farbe und bunt
       noto-fonts-color-emoji
 
-      # fonts collections for testing
-      google-fonts
-
       # monospace fonts to test Kate, Konsole and Co.
       atkinson-hyperlegible-mono
       inconsolata
@@ -206,10 +203,7 @@ in
       monocraft
       recursive
       spleen
-    ]
-
-    # add all nerd-fonts, very useful for testing, too
-    ++ builtins.filter lib.attrsets.isDerivation (builtins.attrValues pkgs.nerd-fonts);
+    ];
 
     # proper default config for fonts
     fontconfig = {
