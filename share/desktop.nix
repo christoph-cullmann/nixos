@@ -12,10 +12,6 @@ in
   services.desktopManager.plasma6.enable = true;
   services.displayManager.plasma-login-manager.enable = true;
 
-  # get gnupg to work
-  programs.gnupg.agent.enable = true;
-  programs.gnupg.agent.pinentryPackage = pkgs.pinentry-curses;
-
   # enable VirtualBox on the x86-64 machines
   virtualisation.virtualbox.host.enable = pkgs.stdenv.hostPlatform.isx86;
 
@@ -98,7 +94,6 @@ in
     flamegraph
     fzf
     gimp
-    gnupg
     go
     gptfdisk
     heaptrack
