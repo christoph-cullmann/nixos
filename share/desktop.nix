@@ -136,6 +136,7 @@ in
     perf
     picard
     polonium
+    poppler-utils
     procs
     pulseaudio
     pwgen
