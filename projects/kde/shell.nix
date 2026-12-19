@@ -130,6 +130,7 @@ export QT_QUICK_CONTROLS_STYLE_PATH=~/projects/kde/usr/lib/qml/QtQuick/Controls.
     python314Packages.promise
     python314Packages.pyaml
     python314Packages.python-gitlab
+    python314Packages.python-lsp-server
     python314Packages.setproctitle
     python314Packages.multiprocess
     pkg-config
