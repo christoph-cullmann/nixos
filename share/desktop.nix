@@ -12,6 +12,15 @@ in
   services.desktopManager.plasma6.enable = true;
   services.displayManager.plasma-login-manager.enable = true;
 
+  # add own wallpaper
+  environment.etc."plasmalogin.conf.d/99-cullmann.conf" = {
+    text = ''
+      [Greeter][Wallpaper][org.kde.image][General]
+      DynamicMode=3
+      Image=file:///data/nixos/secret/wallpaper-4k/eighty-six-anime-couple-hd-wallpaper-c35be38dcdd97bc55f6662e7786b58b8.jpg
+    '';
+  };
+
   # enable VirtualBox on the x86-64 machines
   virtualisation.virtualbox.host.enable = pkgs.stdenv.hostPlatform.isx86;
 
